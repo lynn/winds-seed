@@ -79,9 +79,10 @@ if __name__ == "__main__":
     # 4:  d0 f8                   sar    al,1
     # 6:  04 40                   add    al,0x40
     # 8:  86 e0                   xchg   al,ah
-    # a:  66 89 c2                mov    dx,ax
+    # a:  90                      nop
+    # b:  89 c2                   mov    dx,ax
     # d:  e6 a5                   out    0xa5,al
-    hw = "30e4 2c40 d0f8 0440 86e0 6689c2 e6a5 90909090909090"
+    hw = "30e4 2c40 d0f8 0440 86e0 90 89c2 e6a5 90909090909090"
     edit(bios_patched, 0x9C7, bytes.fromhex(hw))
 
     # halfwidth digits: add 0x30, not 0x21 (which was ０ in the table)
